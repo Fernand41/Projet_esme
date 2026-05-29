@@ -1,0 +1,326 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --ink:        #0f0e17;
+    --ink-soft:   #3a3850;
+    --ink-muted:  #7c7a96;
+    --surface:    #ffffff;
+    --border:     #e4e2f0;
+    --accent:     #5b4ef8;
+    --accent-2:   #9b5de5;
+    --success:    #00b894;
+    --error:      #e84040;
+    --field-bg:   #f7f6fd;
+    --radius:     10px;
+    --shadow:     0 24px 64px rgba(91, 78, 248, .12);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Page ──────────────────────────────────────────────────── */
+body {
+    font-family: 'Sora', sans-serif;
+    background-color: #f0effe;
+    background-image: radial-gradient(circle, #c4bcf8 1px, transparent 1px);
+    background-size: 28px 28px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.card {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: rise .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(28px) scale(.98); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+/* ── Card Header ───────────────────────────────────────────── */
+.card-head {
+    padding: 32px 36px 28px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #5b4ef808 0%, #9b5de50d 100%);
+    pointer-events: none;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ede9fe;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.card-head h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+}
+
+.card-head p {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    font-weight: 400;
+}
+
+/* ── Card Body ─────────────────────────────────────────────── */
+.card-body {
+    padding: 32px 36px 36px;
+}
+
+/* ── Field ─────────────────────────────────────────────────── */
+.field {
+    margin-bottom: 22px;
+}
+
+.field-label {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.field-label .req {
+    color: var(--error);
+    font-size: 14px;
+}
+
+.field-label .hint {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.field-input-wrap {
+    position: relative;
+}
+
+.mono-tag {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: #ede9fe;
+    padding: 2px 7px;
+    border-radius: 4px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--field-bg);
+    font-family: 'Sora', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    outline: none;
+}
+
+.field input.has-tag {
+    padding-left: 68px;
+}
+
+.field input::placeholder {
+    color: #b0adcc;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3.5px rgba(91, 78, 248, .12);
+}
+
+.field input.is-error {
+    border-color: var(--error);
+    background: #fff5f5;
+}
+
+.field-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+}
+
+.field-meta .counter.warn {
+    color: var(--error);
+    font-weight: 600;
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0 22px;
+}
+
+/* ── Messages feedback ─────────────────────────────────────── */
+.msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 22px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    animation: popIn .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(-8px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.msg-success {
+    background: #edfaf5;
+    border: 1.5px solid rgba(0, 196, 132, .25);
+    color: #047b5e;
+}
+
+.msg-error {
+    background: #fff3f3;
+    border: 1.5px solid rgba(232, 64, 64, .25);
+    color: #b52020;
+}
+
+.msg-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.msg-text {
+    flex: 1;
+}
+
+.msg-close {
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    opacity: .45;
+    transition: opacity .2s;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.msg-close:hover {
+    opacity: 1;
+}
+
+/* ── Actions ───────────────────────────────────────────────── */
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.btn {
+    flex: 1;
+    padding: 13px 20px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, background .18s;
+}
+
+.btn:active {
+    transform: scale(.97) !important;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(91, 78, 248, .3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-save:hover {
+    box-shadow: 0 6px 22px rgba(91, 78, 248, .42);
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    background: var(--field-bg);
+    color: var(--ink-soft);
+    border: 1.5px solid var(--border);
+}
+
+.btn-cancel:hover {
+    background: #eceaf8;
+    transform: translateY(-2px);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 560px) {
+    .card-head,
+    .card-body {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+    }
+}

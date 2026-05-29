@@ -1,0 +1,10 @@
+[29-May-2026 13:03:00 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\faucon\filieres/../connect.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\faucon\filieres\create.php on line 12
+[29-May-2026 13:03:00 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\faucon\filieres/../connect.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\faucon\filieres\create.php:12
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\faucon\filieres\create.php on line 12
+[29-May-2026 13:03:29 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\faucon\filieres/../connect.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\faucon\filieres\create.php on line 12
+[29-May-2026 13:03:29 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\faucon\filieres/../connect.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\faucon\filieres\create.php:12
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\faucon\filieres\create.php on line 12
