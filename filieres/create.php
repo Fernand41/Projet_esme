@@ -161,7 +161,7 @@ if (isset($_POST['enregistrer'])) {
             <div class="actions">
                 <button type="button"
                         class="btn btn-cancel"
-                        onclick="window.location.href='../index.php'">
+                        onclick="window.location.href='index.php'">
                     Annuler
                 </button>
 
